@@ -59,3 +59,70 @@ footer strong{color:#ffd98a}
 #win h2{text-shadow:0 3px 24px #000}
 #winStats{background:#000000a6;border:1px solid #c9a227;border-radius:999px;
  padding:.45rem 1.1rem;font-size:1.08rem;font-weight:600}
+
+/* --- polish pass: motion, mobile, accessibility (visual only) --- */
+html{-webkit-text-size-adjust:100%}
+body{-webkit-tap-highlight-color:transparent}
+.skip{position:absolute;left:-999px;top:0;background:#c9a227;color:#241a00;font-weight:700;
+ padding:.6rem 1rem;border-radius:0 0 10px 0;z-index:10}
+.skip:focus{left:0}
+button{transition:background .15s ease,transform .08s ease,box-shadow .15s ease;touch-action:manipulation}
+button:active{transform:translateY(1px) scale(.985)}
+button:focus-visible{outline:3px solid #ffd98a;outline-offset:2px;box-shadow:0 0 0 5px #171126}
+kbd{font-family:ui-monospace,Menlo,monospace;background:#241a33;border:1px solid #8a6d3b;
+ border-bottom-width:2px;border-radius:5px;padding:0 .35em;color:#ffd98a;font-size:.92em}
+/* hotspots: gentler pulse so the room feels alive, clearer focus ring */
+.hot{user-select:none;-webkit-user-select:none;transition:background .18s ease,border-color .18s ease}
+.hot::after{animation:pulse 2.6s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:.45;transform:scale(1)}50%{opacity:.95;transform:scale(1.35)}}
+.hot:hover,.hot:focus-visible{outline:3px solid #ffd98a;outline-offset:-3px}
+.hot:focus-visible{border-color:#fff}
+/* panel + log + inventory entrances */
+#panel.enter{animation:panelIn .28s cubic-bezier(.2,.9,.3,1.2)}
+@keyframes panelIn{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:none}}
+#panel.shake{animation:shake .35s ease}
+@keyframes shake{0%,100%{transform:none}25%{transform:translateX(-6px)}55%{transform:translateX(5px)}80%{transform:translateX(-3px)}}
+#panel h3:focus{outline:none} /* heading is a focus target, not a control */
+#log p.fresh{animation:logIn .3s ease}
+@keyframes logIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.item.pop{animation:pop .35s cubic-bezier(.2,.9,.3,1.4)}
+@keyframes pop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:scale(1)}}
+#locks li.just-opened{animation:pop .4s ease}
+.progress{text-align:center;font-size:1.25rem;letter-spacing:.4em;color:#ffd98a;margin:.55rem 0 0}
+/* win overlay entrance */
+#win:not([hidden]){animation:winIn .45s ease}
+#win:not([hidden]) h2{animation:pop .5s cubic-bezier(.2,.9,.3,1.3)}
+@keyframes winIn{from{opacity:0}to{opacity:1}}
+/* contrast: lift secondary text off the dark ground */
+#inventory em{color:#d8c9a3}
+aside{color:#f3e9d2}
+/* touch targets + mobile layout */
+@media(max-width:900px){
+  header{position:sticky;top:0;z-index:5;box-shadow:0 6px 18px #0008;
+   padding-left:max(.8rem,env(safe-area-inset-left));padding-right:max(.8rem,env(safe-area-inset-right))}
+  main{padding:.7rem;gap:.7rem}
+  aside{display:flex;flex-direction:column}
+  #panel{order:-1;margin:0 0 .4rem} /* puzzle panel first: no hunting below the fold */
+  button{min-height:44px}
+  .pad button{min-height:52px}
+  .bookrow button{min-height:52px}
+  .dial input{min-height:48px;width:3.6rem}
+  #log{height:160px}
+}
+@media(max-width:560px){
+  h1{font-size:1.22rem}
+  #hud{width:100%;flex-wrap:wrap}
+  #hud button{flex:1;padding:.45rem .4rem}
+  #timer,#moves{padding:.45rem .6rem}
+  .hot{font-size:1.05rem;border-width:1.5px}
+  .hot::after{width:8px;height:8px;top:4px;right:4px}
+  #room{border-width:3px;border-radius:10px}
+  aside{padding:.8rem}
+  footer{font-size:.94rem;line-height:1.55;padding-bottom:max(1rem,env(safe-area-inset-bottom))}
+  .display{font-size:1.4rem}
+}
+/* respect reduced-motion: kill pulses/shakes/entrances, keep state changes instant */
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;
+   transition-duration:.01ms!important}
+}

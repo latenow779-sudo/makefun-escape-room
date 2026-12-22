@@ -1,17 +1,22 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="The Clockmaker's Vault — a one-room escape game. Three locks, three clues in plain sight. Plays fully offline.">
+<meta name="theme-color" content="#171126">
 <title>The Clockmaker's Vault — an escape room</title>
 <link rel="stylesheet" href="style.css"></head>
 <body>
+<a class="skip" href="#room">Skip to the room</a>
 <header>
-  <h1>🕰️ The Clockmaker's Vault</h1>
-  <div id="hud"><span id="timer">00:00</span><span id="moves">Moves 0</span>
-  <button id="hintBtn">💡 Hint</button><button id="soundBtn">🔊 Sound</button>
-  <button id="resetBtn">↺ Restart</button></div>
+  <h1><span aria-hidden="true">🕰️</span> The Clockmaker's Vault</h1>
+  <div id="hud">
+  <span id="timer" role="timer" aria-label="Elapsed time">00:00</span><span id="moves" aria-label="Moves made">Moves 0</span>
+  <button type="button" id="hintBtn" aria-keyshortcuts="h" title="Get a hint (H)"><span aria-hidden="true">💡</span> Hint</button>
+  <button type="button" id="soundBtn" aria-pressed="true" title="Toggle sound"><span aria-hidden="true">🔊</span> Sound</button>
+  <button type="button" id="resetBtn" title="Restart the game"><span aria-hidden="true">↺</span> Restart</button></div>
 </header>
 <main>
-<section id="room" aria-label="One room: the clockmaker's vault">
+<section id="room" aria-label="One room: the clockmaker's vault. Eight things can be examined.">
 <svg viewBox="0 0 1000 560" role="img" aria-label="A lamplit vault room with bookshelf, clock, painting, desk, safe and oak door">
 <defs>
 <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b2d4d"/><stop offset="1" stop-color="#241a33"/></linearGradient>
@@ -61,23 +66,27 @@
 <rect x="875" y="40" width="84" height="29" rx="14" fill="#171126" fill-opacity=".82" stroke="#c9a227"/><text x="917" y="61" text-anchor="middle" fill="#ffd98a" font-size="18" font-weight="bold" letter-spacing="3">EXIT</text></g>
 </svg>
 <!-- hotspots -->
-<button class="hot" style="left:25%;top:16%;width:19%;height:59%" data-act="books" aria-label="Bookshelf">📚</button>
-<button class="hot" style="left:47.5%;top:13%;width:13%;height:27%" data-act="clock" aria-label="Wall clock">🕖</button>
-<button class="hot" style="left:64%;top:12%;width:18%;height:27%" data-act="painting" aria-label="Star painting">🖼️</button>
-<button class="hot" style="left:65%;top:46%;width:15.5%;height:28%" data-act="safe" aria-label="Wall safe">🔐</button>
-<button class="hot" style="left:43%;top:64%;width:20%;height:17%" data-act="desk" aria-label="Desk drawer keypad">🗄️</button>
-<button class="hot" style="left:27%;top:79%;width:11%;height:11%" data-act="vent" aria-label="Vent">▦</button>
-<button class="hot" style="left:31%;top:87%;width:46%;height:10%" data-act="rug" aria-label="Patterned rug">🧶</button>
-<button class="hot" style="left:85.5%;top:14%;width:12.5%;height:65%" data-act="door" aria-label="Oak exit door">🚪</button>
-<div id="win" hidden><h2>🌅 You escaped!</h2><p id="winStats"></p><button onclick="location.reload()">Play again</button></div>
+<button type="button" class="hot" style="left:25%;top:16%;width:19%;height:59%" data-act="books" aria-keyshortcuts="1" aria-label="Bookshelf — coloured books (shortcut 1)"><span aria-hidden="true">📚</span></button>
+<button type="button" class="hot" style="left:47.5%;top:13%;width:13%;height:27%" data-act="clock" aria-keyshortcuts="2" aria-label="Wall clock (shortcut 2)"><span aria-hidden="true">🕖</span></button>
+<button type="button" class="hot" style="left:64%;top:12%;width:18%;height:27%" data-act="painting" aria-keyshortcuts="3" aria-label="Star painting (shortcut 3)"><span aria-hidden="true">🖼️</span></button>
+<button type="button" class="hot" style="left:65%;top:46%;width:15.5%;height:28%" data-act="safe" aria-keyshortcuts="4" aria-label="Wall safe (shortcut 4)"><span aria-hidden="true">🔐</span></button>
+<button type="button" class="hot" style="left:43%;top:64%;width:20%;height:17%" data-act="desk" aria-keyshortcuts="5" aria-label="Desk drawer keypad (shortcut 5)"><span aria-hidden="true">🗄️</span></button>
+<button type="button" class="hot" style="left:27%;top:79%;width:11%;height:11%" data-act="vent" aria-keyshortcuts="6" aria-label="Vent (shortcut 6)"><span aria-hidden="true">▦</span></button>
+<button type="button" class="hot" style="left:31%;top:87%;width:46%;height:10%" data-act="rug" aria-keyshortcuts="7" aria-label="Patterned rug (shortcut 7)"><span aria-hidden="true">🧶</span></button>
+<button type="button" class="hot" style="left:85.5%;top:14%;width:12.5%;height:65%" data-act="door" aria-keyshortcuts="8" aria-label="Oak exit door (shortcut 8)"><span aria-hidden="true">🚪</span></button>
+<div id="win" hidden role="dialog" aria-modal="true" aria-labelledby="winTitle" aria-describedby="winStats">
+<h2 id="winTitle"><span aria-hidden="true">🌅</span> You escaped!</h2><p id="winStats"></p>
+<button type="button" id="againBtn" onclick="location.reload()">Play again</button></div>
 </section>
-<aside>
-  <h2>Locks</h2><ul id="locks"></ul>
-  <h2>Inventory</h2><div id="inventory"><em>empty pockets…</em></div>
-  <div id="panel"></div>
-  <h2>Story</h2><div id="log" aria-live="polite"></div>
+<aside aria-label="Locks, inventory and story">
+  <h2>Locks</h2><ul id="locks" aria-label="Lock checklist"></ul>
+  <h2>Inventory</h2><div id="inventory" aria-label="Items you carry"><em>empty pockets…</em></div>
+  <div id="panel" role="region" aria-label="Puzzle panel"></div>
+  <h2>Story</h2><div id="log" role="log" aria-live="polite" aria-label="Story log"></div>
 </aside>
 </main>
-<footer>Click the room. <strong>Every clue is in plain sight — clock, painting, rug.</strong> Keyboard: 1–8 select hotspots, H hint.</footer>
-<script type="module" src="app.js"></script>
+<footer>Click or tap the room. <strong>Every clue is in plain sight — clock, painting, rug.</strong>
+Keyboard: <kbd>1</kbd>–<kbd>8</kbd> select hotspots, <kbd>H</kbd> hint, <kbd>Esc</kbd> close panel, <kbd>Tab</kbd> move through controls.</footer>
+<script src="logic.js"></script>
+<script src="app.js"></script>
 </body></html>

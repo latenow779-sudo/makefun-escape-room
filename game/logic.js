@@ -1,9 +1,10 @@
 // The Clockmaker's Vault — pure game logic (browser + Node tests share this file)
-export const DRAWER_CODE = "724";      // clock hands: 7 : 24
-export const SAFE_COMBO = [3, 1, 4];   // stars in the painting: 3 + 1 + 4
-export const BOOK_ORDER = ["red", "blue", "gold"]; // rug pattern, left to right
+// Classic script, not an ES module: modules are CORS-blocked under file://.
+const DRAWER_CODE = "724";      // clock hands: 7 : 24
+const SAFE_COMBO = [3, 1, 4];   // stars in the painting: 3 + 1 + 4
+const BOOK_ORDER = ["red", "blue", "gold"]; // rug pattern, left to right
 
-export function createState() {
+function createState() {
   return {
     inventory: [], selected: null, bookProgress: [], moves: 0, hintsUsed: 0,
     flags: { clockSeen: false, paintingSeen: false, rugSeen: false,
@@ -15,7 +16,7 @@ export function createState() {
 const say = (s, m) => { s.log.push(m); return m; };
 const give = (s, item) => { if (!s.inventory.includes(item)) s.inventory.push(item); };
 
-export function interact(s, action, arg) {
+function interact(s, action, arg) {
   if (s.flags.won && action !== "reset") return say(s, "You are already free.");
   s.moves++;
   switch (action) {
@@ -81,18 +82,20 @@ export function interact(s, action, arg) {
     }
     case "hint": {
       s.hintsUsed++;
-      if (!s.flags.rugSeen) return say(s, "Hint: patterns on the floor often speak to shelves.");
-      if (!s.flags.compartmentOpen) return say(s, "Hint: press the coloured books in the rug's order.");
-      if (!s.flags.drawerOpen) return say(s, "Hint: a stopped clock still tells one true time. Three digits.");
-      if (!s.flags.ventOpen) return say(s, "Hint: your screwdriver fits the vent screws.");
-      if (!s.flags.safeOpen) return say(s, "Hint: count the painting's stars, group by group.");
-      return say(s, "Hint: the brass key was made for the oak door.");
+      if (!s.flags.rugSeen) return say(s, "Hint: patterns on the floor often speak to shelves. Start with the rug at your feet, then look at the bookshelf.");
+      if (!s.flags.compartmentOpen) return say(s, "Hint: press the coloured books in the rug's order — crimson first. One wrong press resets the sequence, so take it slowly.");
+      if (!s.flags.drawerOpen) return say(s, "Hint: a stopped clock still tells one true time. Read its hands, then give the desk keypad those three digits.");
+      if (!s.flags.ventOpen) return say(s, "Hint: your screwdriver fits the vent screws, low on the left wall. Something is hidden behind the grille.");
+      if (!s.flags.safeOpen) return say(s, "Hint: count the painting's stars, group by group, top to bottom — three numbers for the safe dial.");
+      return say(s, "Hint: the brass key was made for the oak door. Freedom is one click away.");
     }
     default: return say(s, "Nothing happens.");
   }
 }
-export const LOCKS = [
+const LOCKS = [
   { id: "drawer", label: "Desk drawer keypad", done: s => s.flags.drawerOpen },
   { id: "safe", label: "Wall safe dial", done: s => s.flags.safeOpen },
   { id: "door", label: "Oak door lock", done: s => s.flags.won },
 ];
+
+if (typeof module !== "undefined") module.exports = { createState, interact, LOCKS, DRAWER_CODE, SAFE_COMBO, BOOK_ORDER };
