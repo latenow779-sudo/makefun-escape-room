@@ -172,3 +172,25 @@ aside:has(#panel:not(:empty)) #log,aside:has(#panel:not(:empty)) h2:last-of-type
 #ventCover{transform-origin:262px 444px}
 #win{background:radial-gradient(closest-side,#17112640,#0a0614a6)}
 .bigdial .hub{font-size:.85rem;letter-spacing:-.02em}
+
+/* --- cover pass v3: bigger title, brighter room, punchier lock states (visual only) --- */
+h1{font-size:2.05rem;letter-spacing:.01em}
+.tagline{display:inline-block;vertical-align:middle;margin-left:.55rem;font-size:.95rem;font-weight:800;
+ letter-spacing:.06em;text-transform:uppercase;color:#241a00;background:linear-gradient(180deg,#ffe27a,#f5b921);
+ border:2px solid #fff2b8;border-radius:999px;padding:.28rem .85rem;box-shadow:0 3px 14px #f5b92166}
+#room{border:5px solid #d9a514;box-shadow:0 0 0 2px #241a00,0 18px 55px #000c,0 0 42px #c9a22733}
+#room svg{filter:saturate(1.28) contrast(1.07) brightness(1.07)}
+aside h2{font-size:1.28rem;color:#ffe27a}
+#locks li{font-size:1.16rem;padding:.52rem .7rem;background:#2a1220;border-color:#7f1d2d}
+#locks li.done{background:#0f3d22;border-color:#22c55e;color:#d1fae5}
+#locks .open{font-size:.85rem;background:#22c55e;color:#052e16}
+.item{font-size:1.14rem;padding:.5rem .95rem;border:2px solid #f5b921;color:#fff7dd}
+#timer,#moves{font-size:1.05rem;border-color:#8a6d3b}
+#hintBtn{font-size:1.05rem}
+footer strong{font-size:1.06rem}
+@media(max-width:900px){h1{font-size:1.45rem}.tagline{font-size:.78rem;margin-left:.3rem}}
+#locks li{white-space:nowrap;font-size:1.07rem}
+.bigdial{width:150px;height:150px}
+.pad button{min-height:45px;padding:.45rem}
+.display{font-size:1.7rem}
+#log{height:132px}
