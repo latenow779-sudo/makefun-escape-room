@@ -22,6 +22,15 @@ import { DOSSIER_MAX_BYTES, DOSSIER_MAX_IMAGES, DossierError, GAME_PATH_MAX_BYTE
 const here = fileURLToPath(new URL('.', import.meta.url));
 const out = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 
+// Author: escape-room entry — pre-submission entry check (2026-12-22).
+const ENTRY_TITLE = '密室逃脱 · Escape Room';
+const entryIndex = join(here, 'game', 'index.html');
+if (!existsSync(entryIndex)) {
+  console.error(`[${ENTRY_TITLE}] missing entry page: game/index.html`);
+  process.exit(1);
+}
+console.log(`[${ENTRY_TITLE}] entry ok: game/index.html -> ${out}`);
+
 mkdirSync(out, { recursive: true });
 cpSync(join(here, 'game'), join(out, 'game'), { recursive: true });
 mkdirSync(join(out, 'screenshots'), { recursive: true });
