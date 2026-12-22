@@ -1,6 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { createState, interact } from "../game/logic.js";
+import { createRequire } from "node:module";
+const { createState, interact } = createRequire(import.meta.url)("../game/logic.js");
 
 test("full escape path wins", () => {
   const s = createState();
