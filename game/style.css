@@ -126,3 +126,49 @@ aside{color:#f3e9d2}
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;
    transition-duration:.01ms!important}
 }
+
+/* --- cover-legibility pass v2: fuller frame, readable locks/inventory --- */
+header{padding:.45rem 1.1rem}
+main{grid-template-columns:1fr 304px;gap:.8rem;padding:.7rem .9rem;max-width:1420px}
+aside{padding:.75rem .9rem;background:linear-gradient(180deg,#2b1f45,#201633)}
+aside h2{margin:.45rem 0 .35rem;font-size:1.12rem}
+aside h2:first-child{margin-top:0}
+#lockCount{color:#b7f4c7;font-size:.92rem}
+#locks li{background:#171126;border:1px solid #55406e;border-left:5px solid #ef4444;
+ border-radius:9px;padding:.42rem .6rem;margin:.32rem 0;font-size:1.06rem;font-weight:600}
+#locks li.done{border-left-color:#22c55e;background:#12291c}
+.item{font-size:1.06rem;padding:.42rem .85rem;background:linear-gradient(180deg,#4a3568,#35244f);
+ box-shadow:0 2px 8px #0007}
+#inventory{min-height:2.5rem;align-items:center}
+#inventory em{font-size:1.02rem}
+#log{height:118px;font-size:1.01rem}
+aside:has(#panel:not(:empty)) #log{height:56px}
+#panel{margin-top:.55rem;padding:.7rem .8rem}
+#panel p{margin:.3rem 0 .55rem}
+.pad{gap:.45rem}.pad button{font-size:1.3rem;padding:.6rem;min-height:52px}
+.display{font-size:1.9rem}
+.dial input{width:3.8rem;font-size:1.7rem;padding:.4rem}
+.bigdial{position:relative;width:172px;height:172px;margin:.2rem auto .55rem;border-radius:50%;
+ background:radial-gradient(circle at 38% 32%,#4b5d75,#1c2735 68%);border:6px solid #aeb9c6;
+ box-shadow:0 10px 26px #000a,inset 0 0 0 4px #0b1220}
+.bigdial .ring span{position:absolute;transform:translate(-50%,-50%);font-family:ui-monospace,monospace;
+ font-weight:700;font-size:1.05rem;color:#e2e8f0}
+.bigdial .hub{position:absolute;inset:31%;border-radius:50%;display:flex;align-items:center;justify-content:center;
+ background:radial-gradient(circle at 40% 35%,#f2d27c,#a8842a);color:#241a00;font-weight:800;
+ font-size:1.02rem;font-family:ui-monospace,monospace;box-shadow:0 4px 14px #0009;text-align:center}
+footer{padding:.15rem 1rem .6rem}
+#drawerFront,#ventCover{transition:transform .5s ease}
+.pendulum{transform-origin:545px 196px;animation:swing 2.2s ease-in-out infinite alternate}
+@keyframes swing{from{transform:rotate(7deg)}to{transform:rotate(-7deg)}}
+.gear{animation:spin linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(max-width:900px){main{grid-template-columns:1fr;padding:.6rem}
+ aside:has(#panel:not(:empty)) #log{height:110px}#log{height:150px}}
+/* panel open: story visually hidden (still in a11y tree), frame stays full */
+aside{position:relative}
+aside:has(#panel:not(:empty)) #log,aside:has(#panel:not(:empty)) h2:last-of-type{
+ position:absolute;left:-9999px;width:300px}
+.bigdial .hub{inset:27%;white-space:nowrap;font-size:.98rem}
+#ventCover{transform-origin:262px 444px}
+#win{background:radial-gradient(closest-side,#17112640,#0a0614a6)}
+.bigdial .hub{font-size:.85rem;letter-spacing:-.02em}

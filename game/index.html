@@ -17,76 +17,115 @@
 </header>
 <main>
 <section id="room" aria-label="One room: the clockmaker's vault. Eight things can be examined.">
-<svg viewBox="0 0 1000 560" role="img" aria-label="A lamplit vault room with bookshelf, clock, painting, desk, safe and oak door">
+<svg viewBox="0 0 1000 560" role="img" aria-label="A lamplit vault room with bookshelf, stopped clock, star painting, desk keypad, wall safe dial and oak door">
 <defs>
-<linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b2d4d"/><stop offset="1" stop-color="#241a33"/></linearGradient>
-<linearGradient id="floor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6b4a2f"/><stop offset="1" stop-color="#3d2817"/></linearGradient>
-<radialGradient id="lamp"><stop offset="0" stop-color="#ffd98a" stop-opacity=".85"/><stop offset="1" stop-color="#ffd98a" stop-opacity="0"/></radialGradient>
+<linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#46335f"/><stop offset=".7" stop-color="#2c1f42"/><stop offset="1" stop-color="#211633"/></linearGradient>
+<linearGradient id="floor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7d5636"/><stop offset="1" stop-color="#3a2413"/></linearGradient>
+<linearGradient id="wood" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6b4426"/><stop offset=".5" stop-color="#8a5a33"/><stop offset="1" stop-color="#54331c"/></linearGradient>
+<linearGradient id="brass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f2d27c"/><stop offset=".5" stop-color="#c9a227"/><stop offset="1" stop-color="#8a6d1b"/></linearGradient>
+<linearGradient id="steel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#55677d"/><stop offset=".55" stop-color="#334155"/><stop offset="1" stop-color="#1c2735"/></linearGradient>
+<radialGradient id="lamp"><stop offset="0" stop-color="#ffe2a0" stop-opacity=".9"/><stop offset="1" stop-color="#ffd98a" stop-opacity="0"/></radialGradient>
+<radialGradient id="vign" cx=".5" cy=".42" r=".85"><stop offset=".62" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".42"/></radialGradient>
+<pattern id="dots" width="46" height="46" patternUnits="userSpaceOnUse"><circle cx="8" cy="8" r="2.2" fill="#ffffff14"/><path d="M31 24l5 7-5 7-5-7Z" fill="#ffd98a12"/></pattern>
 </defs>
-<rect width="1000" height="420" fill="url(#wall)"/><rect y="420" width="1000" height="140" fill="url(#floor)"/>
-<g stroke="#00000033"><path d="M0 450H1000M0 490H1000M0 530H1000"/></g>
-<ellipse cx="500" cy="300" rx="430" ry="300" fill="url(#lamp)"/>
-<!-- window + moon -->
-<g><rect x="60" y="60" width="150" height="210" rx="70" fill="#101a3a" stroke="#8a6d3b" stroke-width="8"/>
-<circle cx="165" cy="115" r="26" fill="#f5eeda"/><g fill="#fff"><circle cx="95" cy="95" r="3"/><circle cx="120" cy="160" r="2.5"/><circle cx="180" cy="200" r="3"/><circle cx="90" cy="230" r="2"/></g>
-<path d="M135 60V270M60 165H210" stroke="#8a6d3b" stroke-width="6"/></g>
+<rect width="1000" height="424" fill="url(#wall)"/><rect width="1000" height="424" fill="url(#dots)"/>
+<g fill="none" stroke="#ffffff17" stroke-width="3"><rect x="28" y="28" width="944" height="368" rx="10"/><rect x="44" y="44" width="912" height="336" rx="8"/></g>
+<rect y="424" width="1000" height="136" fill="url(#floor)"/>
+<g stroke="#00000040" stroke-width="3"><path d="M0 452H1000M0 486H1000M0 524H1000"/><path d="M120 424L40 560M330 424L300 560M560 424L580 560M790 424L860 560"/></g>
+<rect y="410" width="1000" height="16" fill="#1d1229"/><rect y="410" width="1000" height="4" fill="#c9a22766"/>
+<ellipse cx="505" cy="285" rx="460" ry="305" fill="url(#lamp)"/>
+<g id="gears" opacity=".75"></g>
+<!-- window + moon + curtains -->
+<g><rect x="58" y="54" width="154" height="222" rx="72" fill="#0d1736" stroke="url(#brass)" stroke-width="9"/>
+<circle cx="164" cy="112" r="27" fill="#f7efdb"/><circle cx="152" cy="104" r="23" fill="#0d1736" opacity=".28"/>
+<g fill="#fff"><circle cx="92" cy="92" r="3"/><circle cx="118" cy="158" r="2.5"/><circle cx="182" cy="198" r="3"/><circle cx="88" cy="228" r="2"/><circle cx="140" cy="240" r="2.4"/></g>
+<path d="M135 54V276M58 165H212" stroke="#8a6d3b" stroke-width="6"/>
+<path d="M58 54q34 110 6 222l-16 0q16-112 2-222Z" fill="#5b1630"/><path d="M212 54q-34 110-6 222l16 0q-16-112-2-222Z" fill="#5b1630"/>
+<rect x="46" y="40" width="178" height="12" rx="6" fill="url(#brass)"/></g>
 <!-- bookshelf -->
-<g id="shelf"><rect x="250" y="90" width="190" height="330" fill="#4a2f1d" stroke="#2c1a0e" stroke-width="6"/>
-<g id="books"></g><rect x="250" y="240" width="190" height="10" fill="#2c1a0e"/><rect x="250" y="340" width="190" height="10" fill="#2c1a0e"/></g>
-<!-- clock 7:24 -->
-<g id="clock"><circle cx="540" cy="140" r="62" fill="#f3e5c3" stroke="#8a6d3b" stroke-width="10"/>
-<g font-size="23" font-weight="bold" text-anchor="middle" fill="#3d2817" font-family="Georgia"><text x="540" y="102">12</text><text x="578" y="147">3</text><text x="540" y="192">6</text><text x="502" y="147">9</text></g>
-<line x1="540" y1="140" x2="512" y2="168" stroke="#333" stroke-width="7" stroke-linecap="round"/>
-<line x1="540" y1="140" x2="572" y2="112" stroke="#333" stroke-width="5" stroke-linecap="round"/>
-<circle cx="540" cy="140" r="7" fill="#8a6d3b"/><rect x="530" y="205" width="20" height="26" fill="#8a6d3b"/></g>
+<g id="shelf"><rect x="238" y="82" width="202" height="342" fill="#3c2413" stroke="#201106" stroke-width="7"/>
+<rect x="238" y="82" width="202" height="20" fill="url(#wood)"/><circle cx="339" cy="92" r="7" fill="url(#brass)"/>
+<g id="books"></g><rect x="238" y="238" width="202" height="11" fill="#201106"/><rect x="238" y="338" width="202" height="11" fill="#201106"/>
+<rect id="compGlow" x="252" y="352" width="174" height="62" fill="#ffd98a" opacity="0"/></g>
+<!-- clock stopped at 7:24, pendulum -->
+<g id="clock"><g class="pendulum"><line x1="545" y1="196" x2="545" y2="262" stroke="#6d5510" stroke-width="7"/><circle cx="545" cy="272" r="17" fill="url(#brass)" stroke="#6d5510" stroke-width="3"/></g>
+<circle cx="545" cy="132" r="68" fill="#f6e8c8" stroke="url(#brass)" stroke-width="11"/>
+<circle cx="545" cy="132" r="56" fill="none" stroke="#8a6d3b" stroke-width="2"/><g id="clockTicks"></g>
+<g font-size="24" font-weight="bold" text-anchor="middle" fill="#3d2817" font-family="Georgia"><text x="545" y="94">12</text><text x="586" y="140">3</text><text x="545" y="186">6</text><text x="504" y="140">9</text></g>
+<line x1="545" y1="132" x2="520" y2="160" stroke="#26202e" stroke-width="8" stroke-linecap="round"/>
+<line x1="545" y1="132" x2="576" y2="174" stroke="#26202e" stroke-width="5.5" stroke-linecap="round"/>
+<circle cx="545" cy="132" r="8" fill="url(#brass)" stroke="#6d5510" stroke-width="2"/>
+<rect x="497" y="196" width="96" height="24" rx="12" fill="#171126" fill-opacity=".88" stroke="#c9a227"/><text x="545" y="213" text-anchor="middle" fill="#ffd98a" font-size="15" font-weight="bold" letter-spacing="2">7 : 24</text></g>
 <!-- painting: stars 3-1-4 (clue in plain sight) -->
-<g id="painting"><rect x="640" y="70" width="180" height="150" fill="#0d1430" stroke="#c9a227" stroke-width="10"/>
-<g fill="#fff0b3" font-size="30"><text x="665" y="120">★ ★ ★</text><text x="725" y="160">★</text><text x="660" y="200">★ ★ ★ ★</text></g>
-<path d="M640 220 Q730 180 820 220 L820 220 L640 220Z" fill="#1d2b52"/></g>
-<!-- safe -->
-<g id="safe"><rect x="655" y="260" width="150" height="150" rx="12" fill="#374151" stroke="#111827" stroke-width="8"/>
-<circle cx="730" cy="335" r="42" fill="#1f2937" stroke="#9ca3af" stroke-width="6"/>
-<g stroke="#d1d5db" stroke-width="4"><path d="M730 300V370M695 335H765M705 310L755 360M755 310L705 360"/></g>
-<circle cx="730" cy="335" r="10" fill="#c9a227"/><rect x="663" y="230" width="134" height="27" rx="13" fill="#171126" fill-opacity=".82" stroke="#c9a227"/><text x="730" y="249" text-anchor="middle" fill="#ffd98a" font-size="17" font-weight="bold" letter-spacing="2">WALL SAFE</text></g>
-<!-- desk + drawer keypad -->
-<g id="desk"><rect x="430" y="360" width="200" height="18" fill="#5b3a22"/><rect x="445" y="378" width="170" height="70" fill="#4a2f1d" stroke="#2c1a0e" stroke-width="4"/>
-<rect x="520" y="392" width="70" height="42" rx="6" fill="#111827"/><g fill="#7dd3fc"><circle cx="535" cy="405" r="4"/><circle cx="555" cy="405" r="4"/><circle cx="575" cy="405" r="4"/><circle cx="535" cy="422" r="4"/><circle cx="555" cy="422" r="4"/><circle cx="575" cy="422" r="4"/></g>
-<rect x="455" y="378" width="14" height="90" fill="#3d2817"/><rect x="590" y="378" width="14" height="90" fill="#3d2817"/>
-<path d="M470 360 l14-42 h26 l12 42Z" fill="#c9a227"/><ellipse cx="496" cy="312" rx="55" ry="40" fill="url(#lamp)"/></g>
-<g fill="#d1d5db"><circle cx="282" cy="455" r="4"/><circle cx="368" cy="455" r="4"/><circle cx="282" cy="495" r="4"/><circle cx="368" cy="495" r="4"/></g></g>
+<g id="painting"><rect x="642" y="52" width="190" height="160" fill="#0a1230" stroke="url(#brass)" stroke-width="11"/>
+<g fill="#ffeeb0" font-size="34"><text x="662" y="108">★ ★ ★</text><text x="724" y="150">★</text><text x="658" y="196">★ ★ ★ ★</text></g>
+<circle cx="798" cy="84" r="13" fill="#f7efdb"/><path d="M642 212 Q737 168 832 212Z" fill="#1d2b52"/>
+<g fill="url(#brass)"><circle cx="642" cy="52" r="9"/><circle cx="832" cy="52" r="9"/><circle cx="642" cy="212" r="9"/><circle cx="832" cy="212" r="9"/></g></g>
+<!-- wall safe with numbered dial -->
+<g id="safe"><rect x="648" y="240" width="170" height="172" rx="14" fill="url(#steel)" stroke="#0b1220" stroke-width="8"/>
+<g fill="#94a3b8"><circle cx="664" cy="256" r="5"/><circle cx="802" cy="256" r="5"/><circle cx="664" cy="396" r="5"/><circle cx="802" cy="396" r="5"/></g>
+<circle cx="733" cy="326" r="55" fill="#141e2c" stroke="#aeb9c6" stroke-width="6"/><g id="safeNums"></g>
+<g stroke="#d7dee8" stroke-width="6" stroke-linecap="round"><path d="M733 292V360M699 326H767M709 302L757 350M757 302L709 350"/></g>
+<circle cx="733" cy="326" r="12" fill="url(#brass)" stroke="#6d5510" stroke-width="2"/>
+<circle id="safeLight" cx="795" cy="272" r="8" fill="#ef4444" stroke="#fff3" stroke-width="2"/>
+<rect x="662" y="216" width="142" height="28" rx="14" fill="#171126" fill-opacity=".9" stroke="#c9a227"/><text x="733" y="236" text-anchor="middle" fill="#ffd98a" font-size="16" font-weight="bold" letter-spacing="2">WALL SAFE</text>
+<text id="safeState" x="733" y="404" text-anchor="middle" fill="#fca5a5" font-size="14" font-weight="bold" letter-spacing="1">🔒 LOCKED</text></g>
 <!-- rug: crimson indigo gold -->
-<g id="rug"><ellipse cx="540" cy="505" rx="230" ry="42" fill="#7f1d2d"/><ellipse cx="540" cy="505" rx="190" ry="32" fill="#1e3a5f"/><ellipse cx="540" cy="505" rx="140" ry="22" fill="#b8860b"/><ellipse cx="540" cy="505" rx="80" ry="13" fill="#7f1d2d"/></g>
+<g id="rug"><ellipse cx="545" cy="512" rx="248" ry="44" fill="#000" opacity=".3"/>
+<ellipse cx="545" cy="506" rx="242" ry="43" fill="#8c1d2f"/><ellipse cx="545" cy="506" rx="198" ry="34" fill="#1e3a5f"/><ellipse cx="545" cy="506" rx="148" ry="24" fill="#c9971c"/><ellipse cx="545" cy="506" rx="92" ry="15" fill="#8c1d2f"/>
+<g id="rugDots"></g></g>
+<!-- desk, drawer + readable numbered keypad -->
+<g id="desk"><ellipse cx="525" cy="478" rx="150" ry="15" fill="#000" opacity=".35"/>
+<path d="M428 342l24-48h52l24 48Z" fill="#14532d" stroke="#c9a227" stroke-width="3"/><ellipse cx="478" cy="342" rx="50" ry="7" fill="#0d3b21"/><circle cx="478" cy="346" r="8" fill="#ffe9a8"/><ellipse cx="478" cy="300" rx="66" ry="46" fill="url(#lamp)"/><rect x="472" y="300" width="12" height="56" fill="#6d5510"/>
+<rect x="398" y="352" width="254" height="20" rx="4" fill="url(#wood)" stroke="#2c1a0e" stroke-width="3"/>
+<rect x="410" y="372" width="230" height="92" fill="#4a2f1d" stroke="#2c1a0e" stroke-width="4"/>
+<g id="drawerFront"><rect x="422" y="384" width="124" height="66" rx="6" fill="url(#wood)" stroke="#201106" stroke-width="3"/>
+<rect x="432" y="394" width="104" height="46" rx="4" fill="none" stroke="#2c1a0e88" stroke-width="2"/>
+<rect x="462" y="408" width="44" height="10" rx="5" fill="url(#brass)"/>
+<rect id="drawerNote" x="452" y="372" width="62" height="30" rx="3" fill="#f6e8c8" stroke="#b09a63" opacity="0" transform="rotate(-5 483 387)"/><text id="drawerNoteT" x="483" y="392" text-anchor="middle" font-size="11" fill="#5b4420" opacity="0" transform="rotate(-5 483 387)">✉ note</text></g>
+<g id="roomPad"><rect x="556" y="378" width="78" height="84" rx="8" fill="#0d1522" stroke="#c9a227" stroke-width="3"/>
+<rect x="563" y="384" width="64" height="17" rx="3" fill="#0b2b1a"/><text id="roomDisp" x="595" y="397" text-anchor="middle" fill="#7dffb0" font-size="13" font-weight="bold" font-family="monospace">···</text>
+<g id="roomKeys"></g><circle id="drawerLight" cx="626" cy="392" r="4.5" fill="#ef4444"/></g>
+<rect x="418" y="464" width="16" height="18" fill="#2c1a0e"/><rect x="616" y="464" width="16" height="18" fill="#2c1a0e"/>
+<rect x="440" y="462" width="150" height="25" rx="12" fill="#171126" fill-opacity=".9" stroke="#c9a227"/><text id="drawerState" x="515" y="479" text-anchor="middle" fill="#fca5a5" font-size="13.5" font-weight="bold" letter-spacing="1">⌨ KEYPAD 🔒</text></g>
 <!-- vent -->
-<g id="vent"><rect x="270" y="445" width="110" height="60" rx="8" fill="#4b5563" stroke="#1f2937" stroke-width="5"/>
-<g stroke="#111827" stroke-width="5"><path d="M285 462H365M285 478H365M285 494H365"/></g>
+<g id="vent"><rect x="258" y="440" width="122" height="68" rx="9" fill="#111827"/>
+<g id="ventCover"><rect x="262" y="444" width="114" height="60" rx="8" fill="url(#steel)" stroke="#0b1220" stroke-width="4"/>
+<g stroke="#0b1220" stroke-width="6" stroke-linecap="round"><path d="M280 460H358M280 474H358M280 488H358"/></g>
+<g fill="#cbd5e1" stroke="#334155"><circle cx="274" cy="454" r="5"/><circle cx="364" cy="454" r="5"/><circle cx="274" cy="494" r="5"/><circle cx="364" cy="494" r="5"/></g></g></g>
 <!-- oak door -->
-<g id="door"><rect x="855" y="80" width="125" height="360" fill="#5b3a22" stroke="#2c1a0e" stroke-width="8"/>
-<g stroke="#3d2817" stroke-width="5"><path d="M886 80V440M917 80V440M949 80V440"/></g>
-<circle cx="878" cy="265" r="13" fill="#c9a227"/><rect x="872" y="278" width="12" height="26" rx="5" fill="#c9a227"/>
-<rect x="875" y="40" width="84" height="29" rx="14" fill="#171126" fill-opacity=".82" stroke="#c9a227"/><text x="917" y="61" text-anchor="middle" fill="#ffd98a" font-size="18" font-weight="bold" letter-spacing="3">EXIT</text></g>
+<g id="door"><rect id="doorGlow" x="855" y="76" width="125" height="366" fill="#ffe9a8" opacity="0"/>
+<rect x="855" y="76" width="125" height="366" fill="url(#wood)" stroke="#201106" stroke-width="8"/>
+<g fill="none" stroke="#2c1a0e99" stroke-width="4"><rect x="872" y="98" width="91" height="128" rx="6"/><rect x="872" y="252" width="91" height="160" rx="6"/></g>
+<rect x="866" y="238" width="34" height="58" rx="8" fill="url(#brass)" stroke="#6d5510" stroke-width="3"/>
+<circle cx="883" cy="258" r="8" fill="#241a00"/><path d="M878 262h10l3 20h-16Z" fill="#241a00"/>
+<circle id="doorLight" cx="958" cy="100" r="8" fill="#ef4444" stroke="#fff3" stroke-width="2"/>
+<rect x="871" y="38" width="92" height="30" rx="15" fill="#171126" fill-opacity=".92" stroke="#c9a227"/><text x="917" y="59" text-anchor="middle" fill="#ffd98a" font-size="18" font-weight="bold" letter-spacing="3">EXIT</text>
+<text id="doorState" x="917" y="432" text-anchor="middle" fill="#fca5a5" font-size="13.5" font-weight="bold">🔒 LOCKED</text></g>
+<rect width="1000" height="560" fill="url(#vign)" pointer-events="none"/>
 </svg>
 <!-- hotspots -->
-<button type="button" class="hot" style="left:25%;top:16%;width:19%;height:59%" data-act="books" aria-keyshortcuts="1" aria-label="Bookshelf — coloured books (shortcut 1)"><span aria-hidden="true">📚</span></button>
-<button type="button" class="hot" style="left:47.5%;top:13%;width:13%;height:27%" data-act="clock" aria-keyshortcuts="2" aria-label="Wall clock (shortcut 2)"><span aria-hidden="true">🕖</span></button>
-<button type="button" class="hot" style="left:64%;top:12%;width:18%;height:27%" data-act="painting" aria-keyshortcuts="3" aria-label="Star painting (shortcut 3)"><span aria-hidden="true">🖼️</span></button>
-<button type="button" class="hot" style="left:65%;top:46%;width:15.5%;height:28%" data-act="safe" aria-keyshortcuts="4" aria-label="Wall safe (shortcut 4)"><span aria-hidden="true">🔐</span></button>
-<button type="button" class="hot" style="left:43%;top:64%;width:20%;height:17%" data-act="desk" aria-keyshortcuts="5" aria-label="Desk drawer keypad (shortcut 5)"><span aria-hidden="true">🗄️</span></button>
-<button type="button" class="hot" style="left:27%;top:79%;width:11%;height:11%" data-act="vent" aria-keyshortcuts="6" aria-label="Vent (shortcut 6)"><span aria-hidden="true">▦</span></button>
-<button type="button" class="hot" style="left:31%;top:87%;width:46%;height:10%" data-act="rug" aria-keyshortcuts="7" aria-label="Patterned rug (shortcut 7)"><span aria-hidden="true">🧶</span></button>
-<button type="button" class="hot" style="left:85.5%;top:14%;width:12.5%;height:65%" data-act="door" aria-keyshortcuts="8" aria-label="Oak exit door (shortcut 8)"><span aria-hidden="true">🚪</span></button>
+<button type="button" class="hot" style="left:23.8%;top:14.6%;width:20.2%;height:61%" data-act="books" aria-keyshortcuts="1" aria-label="Bookshelf — coloured books (shortcut 1)"><span aria-hidden="true">📚</span></button>
+<button type="button" class="hot" style="left:47.4%;top:10.5%;width:14.2%;height:40%" data-act="clock" aria-keyshortcuts="2" aria-label="Wall clock stopped at 7:24 (shortcut 2)"><span aria-hidden="true">🕖</span></button>
+<button type="button" class="hot" style="left:64.2%;top:9.3%;width:19%;height:28.6%" data-act="painting" aria-keyshortcuts="3" aria-label="Star painting (shortcut 3)"><span aria-hidden="true">🖼️</span></button>
+<button type="button" class="hot" style="left:64.8%;top:42.9%;width:17%;height:30.7%" data-act="safe" aria-keyshortcuts="4" aria-label="Wall safe dial (shortcut 4)"><span aria-hidden="true">🔐</span></button>
+<button type="button" class="hot" style="left:39.8%;top:62.9%;width:25.4%;height:21%" data-act="desk" aria-keyshortcuts="5" aria-label="Desk drawer keypad (shortcut 5)"><span aria-hidden="true">⌨️</span></button>
+<button type="button" class="hot" style="left:25.8%;top:78.6%;width:12.2%;height:12.1%" data-act="vent" aria-keyshortcuts="6" aria-label="Vent (shortcut 6)"><span aria-hidden="true">▦</span></button>
+<button type="button" class="hot" style="left:32%;top:86%;width:45%;height:11%" data-act="rug" aria-keyshortcuts="7" aria-label="Patterned rug (shortcut 7)"><span aria-hidden="true">🧶</span></button>
+<button type="button" class="hot" style="left:85.5%;top:13.6%;width:12.5%;height:65.4%" data-act="door" aria-keyshortcuts="8" aria-label="Oak exit door (shortcut 8)"><span aria-hidden="true">🚪</span></button>
 <div id="win" hidden role="dialog" aria-modal="true" aria-labelledby="winTitle" aria-describedby="winStats">
 <h2 id="winTitle"><span aria-hidden="true">🌅</span> You escaped!</h2><p id="winStats"></p>
 <button type="button" id="againBtn" onclick="location.reload()">Play again</button></div>
 </section>
 <aside aria-label="Locks, inventory and story">
-  <h2>Locks</h2><ul id="locks" aria-label="Lock checklist"></ul>
-  <h2>Inventory</h2><div id="inventory" aria-label="Items you carry"><em>empty pockets…</em></div>
+  <h2>🔒 Locks <span id="lockCount"></span></h2><ul id="locks" aria-label="Lock checklist"></ul>
+  <h2>🎒 Inventory</h2><div id="inventory" aria-label="Items you carry"><em>empty pockets…</em></div>
   <div id="panel" role="region" aria-label="Puzzle panel"></div>
-  <h2>Story</h2><div id="log" role="log" aria-live="polite" aria-label="Story log"></div>
+  <h2>📖 Story</h2><div id="log" role="log" aria-live="polite" aria-label="Story log"></div>
 </aside>
 </main>
-<footer>Click or tap the room. <strong>Every clue is in plain sight — clock, painting, rug.</strong>
-Keyboard: <kbd>1</kbd>–<kbd>8</kbd> select hotspots, <kbd>H</kbd> hint, <kbd>Esc</kbd> close panel, <kbd>Tab</kbd> move through controls.</footer>
+<footer>Click or tap the room. <strong>Every clue is in plain sight — clock 7:24, star painting, rug colours.</strong>
+Keyboard: <kbd>1</kbd>–<kbd>8</kbd> select hotspots, <kbd>H</kbd> hint, <kbd>Esc</kbd> close panel.</footer>
 <script src="logic.js"></script>
 <script src="app.js"></script>
 </body></html>
